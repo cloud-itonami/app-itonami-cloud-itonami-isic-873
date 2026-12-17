@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResidentRecord } from './ResidentRecord.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { AdvisorAssessment } from './AdvisorAssessment.js';
+import type { Isic873ConceptNode } from './Isic873ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareProposal {
+export namespace Isic873CrosswalkEdge {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effect'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSafetyConcern'
-    | 'proposalId'
-    | 'proposalType'
-    | 'residentId'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly advisorAssessments: AdvisorAssessment.ObjectSet;
-    readonly governorDecisions: GovernorDecision.ObjectSet;
-    readonly resident: $SingleLinkAccessor<ResidentRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic873ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +58,9 @@ export namespace CareProposal {
     /**
      *   property status: active
      *
-     *   display name: 'Effect'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effect: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,33 +82,33 @@ export namespace CareProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsSafetyConcern'
+     *   display name: 'MappingRelation'
      */
-    readonly isSafetyConcern: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResidentId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly residentId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace CareProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareProposal, CareProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic873CrosswalkEdge, Isic873CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareProposal.Props = keyof CareProposal.Props,
-  > = $Osdk.Instance<CareProposal, OPTIONS, K>;
+    K extends keyof Isic873CrosswalkEdge.Props = keyof Isic873CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic873CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareProposal.Props = keyof CareProposal.Props,
+    K extends keyof Isic873CrosswalkEdge.Props = keyof Isic873CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareProposal extends $ObjectTypeDefinition {
+export interface Isic873CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isic873CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareProposal.ObjectSet;
-    props: CareProposal.Props;
-    linksType: CareProposal.Links;
-    strictProps: CareProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'CareProposal';
-    description: 'A proposed coordination action (care note, visit scheduling, supply request, shift proposal, or safety flag) submitted by the actor for governor review.';
-    displayName: 'Care Proposal';
+    objectSet: Isic873CrosswalkEdge.ObjectSet;
+    props: Isic873CrosswalkEdge.Props;
+    linksType: Isic873CrosswalkEdge.Links;
+    strictProps: Isic873CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic873CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-873 concepts to external registries.';
+    displayName: 'ISIC-873 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,30 @@ export interface CareProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisorAssessments: $ObjectMetadata.Link<AdvisorAssessment, true>;
-      governorDecisions: $ObjectMetadata.Link<GovernorDecision, true>;
-      resident: $ObjectMetadata.Link<ResidentRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic873ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +193,9 @@ export interface CareProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Effect'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effect: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +217,33 @@ export interface CareProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSafetyConcern'
+       *   display name: 'MappingRelation'
        */
-      isSafetyConcern: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalType'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResidentId'
+       *   display name: 'TargetConceptCode'
        */
-      residentId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface CareProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CareProposal';
+    rid: 'ri.Isic873CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CareProposal = {
+export const Isic873CrosswalkEdge = {
   type: 'object',
-  apiName: 'CareProposal',
+  apiName: 'Isic873CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareProposal',
+    rid: 'ri.Isic873CrosswalkEdge',
   },
-} satisfies CareProposal & { internalDoNotUseMetadata: { rid: string } } as CareProposal;
+} satisfies Isic873CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic873CrosswalkEdge;
