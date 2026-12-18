@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareProposal } from './CareProposal.js';
+import type { Isic873SchemeEntry } from './Isic873SchemeEntry.js';
+import type { Isic873CrosswalkEdge } from './Isic873CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AdvisorAssessment {
+export namespace Isic873ConceptNode {
   export type PropertyKeys =
-    | 'assessedAt'
-    | 'assessmentId'
-    | 'confidenceScore'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'notes'
-    | 'proposalId'
-    | 'recommendation'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proposal: $SingleLinkAccessor<CareProposal>;
+    readonly crosswalkEdges: Isic873CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic873SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessedAt'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assessedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'ClassificationCode'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +91,33 @@ export namespace AdvisorAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'HierarchyDepth'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Recommendation'
+     *   display name: 'ParentConceptCode'
      */
-    readonly recommendation: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +133,35 @@ export namespace AdvisorAssessment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AdvisorAssessment, AdvisorAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic873ConceptNode, Isic873ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvisorAssessment.Props = keyof AdvisorAssessment.Props,
-  > = $Osdk.Instance<AdvisorAssessment, OPTIONS, K>;
+    K extends keyof Isic873ConceptNode.Props = keyof Isic873ConceptNode.Props,
+  > = $Osdk.Instance<Isic873ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdvisorAssessment.Props = keyof AdvisorAssessment.Props,
+    K extends keyof Isic873ConceptNode.Props = keyof Isic873ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AdvisorAssessment extends $ObjectTypeDefinition {
+export interface Isic873ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AdvisorAssessment';
-  primaryKeyApiName: 'assessmentId';
+  apiName: 'Isic873ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AdvisorAssessment.ObjectSet;
-    props: AdvisorAssessment.Props;
-    linksType: AdvisorAssessment.Links;
-    strictProps: AdvisorAssessment.StrictProps;
-    requiredProps: 'assessmentId';
-    apiName: 'AdvisorAssessment';
-    description: 'An advisory evaluation produced by the advisor actor before the governor reviews a proposal.';
-    displayName: 'Advisor Assessment';
+    objectSet: Isic873ConceptNode.ObjectSet;
+    props: Isic873ConceptNode.Props;
+    linksType: Isic873ConceptNode.Links;
+    strictProps: Isic873ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic873ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-873 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +169,43 @@ export interface AdvisorAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposal: $ObjectMetadata.Link<CareProposal, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic873CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic873SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessedAt'
+       *   display name: 'CanonicalLabel'
        */
-      assessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'ClassificationCode'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +233,33 @@ export interface AdvisorAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'HierarchyDepth'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Recommendation'
+       *   display name: 'ParentConceptCode'
        */
-      recommendation: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +273,21 @@ export interface AdvisorAssessment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AdvisorAssessment';
+    rid: 'ri.Isic873ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AdvisorAssessment = {
+export const Isic873ConceptNode = {
   type: 'object',
-  apiName: 'AdvisorAssessment',
+  apiName: 'Isic873ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AdvisorAssessment',
+    rid: 'ri.Isic873ConceptNode',
   },
-} satisfies AdvisorAssessment & { internalDoNotUseMetadata: { rid: string } } as AdvisorAssessment;
+} satisfies Isic873ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic873ConceptNode;

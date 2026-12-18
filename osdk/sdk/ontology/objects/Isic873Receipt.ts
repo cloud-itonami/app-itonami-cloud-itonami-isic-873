@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareProposal } from './CareProposal.js';
+import type { Isic873SchemeEntry } from './Isic873SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ResidentRecord {
+export namespace Isic873Receipt {
   export type PropertyKeys =
-    | 'careLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dateOfAdmission'
     | 'egressPermitted'
     | 'executionMode'
-    | 'familyName'
-    | 'givenName'
     | 'governanceStatus'
-    | 'hasDisability'
-    | 'isVerified'
-    | 'residentId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly proposals: CareProposal.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic873SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CareLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly careLevel: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DateOfAdmission'
-     */
-    readonly dateOfAdmission: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +64,45 @@ export namespace ResidentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FamilyName'
-     */
-    readonly familyName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GivenName'
-     */
-    readonly givenName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasDisability'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasDisability: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ResidentId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly residentId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ResidentRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ResidentRecord, ResidentRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic873Receipt, Isic873Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResidentRecord.Props = keyof ResidentRecord.Props,
-  > = $Osdk.Instance<ResidentRecord, OPTIONS, K>;
+    K extends keyof Isic873Receipt.Props = keyof Isic873Receipt.Props,
+  > = $Osdk.Instance<Isic873Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResidentRecord.Props = keyof ResidentRecord.Props,
+    K extends keyof Isic873Receipt.Props = keyof Isic873Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ResidentRecord extends $ObjectTypeDefinition {
+export interface Isic873Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ResidentRecord';
-  primaryKeyApiName: 'residentId';
+  apiName: 'Isic873Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ResidentRecord.ObjectSet;
-    props: ResidentRecord.Props;
-    linksType: ResidentRecord.Links;
-    strictProps: ResidentRecord.StrictProps;
-    requiredProps: 'residentId';
-    apiName: 'ResidentRecord';
-    description: 'A registered individual living in the residential care facility, verified and tracked for care coordination.';
-    displayName: 'Resident Record';
+    objectSet: Isic873Receipt.ObjectSet;
+    props: Isic873Receipt.Props;
+    linksType: Isic873Receipt.Links;
+    strictProps: Isic873Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic873Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-873.';
+    displayName: 'ISIC-873 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,30 @@ export interface ResidentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposals: $ObjectMetadata.Link<CareProposal, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic873SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'residentId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CareLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      careLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DateOfAdmission'
-       */
-      dateOfAdmission: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +199,45 @@ export interface ResidentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FamilyName'
-       */
-      familyName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GivenName'
-       */
-      givenName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasDisability'
+       *   display name: 'OntologyVerificationState'
        */
-      hasDisability: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'ReceiptId'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResidentId'
+       *   display name: 'RepositoryAnchorId'
        */
-      residentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ResidentRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ResidentRecord';
+    rid: 'ri.Isic873Receipt';
     status: 'ACTIVE';
-    titleProperty: 'residentId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ResidentRecord = {
+export const Isic873Receipt = {
   type: 'object',
-  apiName: 'ResidentRecord',
+  apiName: 'Isic873Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'residentId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ResidentRecord',
+    rid: 'ri.Isic873Receipt',
   },
-} satisfies ResidentRecord & { internalDoNotUseMetadata: { rid: string } } as ResidentRecord;
+} satisfies Isic873Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic873Receipt;
